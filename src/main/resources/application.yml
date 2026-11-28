@@ -3,9 +3,9 @@ server:
 
 spring:
   datasource:
-    url: ${jdbc:postgresql://localhost:5432/3dhub}
-    username: ${postgres}
-    password: ${postgres}
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/threedhub}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
   jpa:
     hibernate:
       ddl-auto: update
@@ -19,6 +19,6 @@ spring:
       max-request-size: 15MB
 
 cloudinary:
-  cloud-name: ${dfmjer9l7}
-  api-key: ${545794963225241}
-  api-secret: ${IQgXjpuYGX6smX8dPqA7_l6wb68}
+  cloud-name: ${CLOUDINARY_CLOUD_NAME}
+  api-key: ${CLOUDINARY_API_KEY}
+  api-secret: ${CLOUDINARY_API_SECRET}
