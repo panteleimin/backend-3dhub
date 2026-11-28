@@ -213,7 +213,20 @@ public class UserAndModelController {
 
     @PostMapping("/users/{id}/save-model")
     public ResponseEntity<?> toggleSaveModel(@PathVariable Long id, @RequestBody Map<String, Object> body) {
-        Long modelId = Long.valueOf(body.get("modelId").toString());
+        Object rawModelId = body != null ? body.get("modelId") : null;
+        if (rawModelId == null) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Missing modelId"));
+        }
+
+        final Long modelId;
+        try {
+            modelId = rawModelId instanceof Number num
+                    ? num.longValue()
+                    : Long.valueOf(rawModelId.toString().trim());
+        } catch (NumberFormatException ex) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Invalid modelId"));
+        }
+
         List<Long> updatedIds = persistenceService.toggleSavedModel(id, modelId);
         if (updatedIds == null) {
             return ResponseEntity.status(404).body(Map.of("error", "User or model not found"));
