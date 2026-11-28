@@ -3,8 +3,8 @@ server:
 
 spring:
   datasource:
-    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/3dhub}
-    username: ${DB_USERNAME:postgres}
+    url: ${DATABASE_URL:}
+    username: ${DB_USERNAME:}
     password: ${DB_PASSWORD:}
   jpa:
     hibernate:
