@@ -137,6 +137,7 @@ public class StorePersistenceService {
                 .setParameter("modelId", id)
                 .executeUpdate();
 
+
         entityManager.remove(model);
         return true;
     }
