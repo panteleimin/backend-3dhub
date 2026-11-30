@@ -137,7 +137,6 @@ public class StorePersistenceService {
                 .setParameter("modelId", id)
                 .executeUpdate();
 
-        // 2. Видаляємо саму модель
         entityManager.remove(model);
         return true;
     }
