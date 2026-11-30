@@ -10,6 +10,7 @@ import jakarta.persistence.TypedQuery;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
@@ -122,13 +123,22 @@ public class StorePersistenceService {
         return em.merge(model);
     }
 
+    @PersistenceContext
+    private EntityManager entityManager;
+
     @Transactional
     public boolean deleteModelById(Long id) {
-        Model3D model = em.find(Model3D.class, id);
+        Model3D model = entityManager.find(Model3D.class, id);
         if (model == null) {
             return false;
         }
-        em.remove(model);
+
+        entityManager.createNativeQuery("DELETE FROM user_saved_models WHERE saved_model_id = :modelId")
+                .setParameter("modelId", id)
+                .executeUpdate();
+
+        // 2. Видаляємо саму модель
+        entityManager.remove(model);
         return true;
     }
 
