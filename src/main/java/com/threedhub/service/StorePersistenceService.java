@@ -133,10 +133,9 @@ public class StorePersistenceService {
             return false;
         }
 
-        entityManager.createNativeQuery("DELETE FROM user_saved_models WHERE saved_model_id = :modelId")
+        entityManager.createNativeQuery("DELETE FROM user_saved_models WHERE model_id = :modelId")
                 .setParameter("modelId", id)
                 .executeUpdate();
-
 
         entityManager.remove(model);
         return true;
